@@ -1,0 +1,53 @@
+.dividerContainer {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.darkBg {
+  background: #060e13;
+}
+
+.lightBg {
+  background: var(--color-background);
+}
+
+.dividerSvg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+
+.transitionBridge {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+  background: #060e13;
+}
+
+.bridgeSvg {
+  width: 100%;
+  height: 76px;
+  display: block;
+}
+
+.horizonSvg {
+  width: 100%;
+  height: 52px;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .dividerSvg {
+    height: 34px;
+  }
+
+  .bridgeSvg {
+    height: 48px;
+  }
+}

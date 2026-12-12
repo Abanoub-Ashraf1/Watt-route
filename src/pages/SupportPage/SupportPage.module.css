@@ -1,24 +1,20 @@
-/* Page Container */
+/* Support Page — Futuristic Monoline Dark Hero + Clean Light Help Center */
 .page {
-  padding-top: 80px;
+  padding-top: 0;
   background-color: var(--color-background);
   min-height: 100vh;
 }
 
-
 .heroSection {
   position: relative;
-  /* Fallback colour shown before image loads */
-  background: #1e4552;
-  color: white;
-  padding: calc(var(--spacing-xxl) * 1.5) 0 var(--spacing-xxl);
+  background: #040a0e;
+  color: #ffffff;
+  padding: 9.5rem 0 5.5rem;
   overflow: hidden;
   text-align: center;
-  border-bottom-left-radius: var(--radius-xl);
-  border-bottom-right-radius: var(--radius-xl);
+  border-bottom: 1px solid rgba(56, 198, 244, 0.24);
 }
 
-/* Wrapper that fills the entire hero section */
 .heroBackground {
   position: absolute;
   inset: 0;
@@ -27,8 +23,6 @@
   z-index: 0;
 }
 
-/* Background photo – loaded as <img> for browser-native priority.
-   Replace/populate when the image is ready (see JSX comment). */
 .heroBgImage {
   position: absolute;
   inset: 0;
@@ -36,23 +30,21 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  will-change: transform;
+  opacity: 0.24;
+  filter: saturate(0.8);
 }
 
-/* Dark overlay to keep text legible over the photo */
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(14, 38, 48, 0.82) 0%,
-    rgba(22, 58, 72, 0.75) 50%,
-    rgba(30, 69, 82, 0.65) 100%
-  );
+  background:
+    linear-gradient(to right, rgba(56, 198, 244, 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(to bottom, rgba(56, 198, 244, 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(30, 69, 82, 0.45) 0%, rgba(3, 7, 10, 0.92) 78%);
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
   position: relative;
@@ -60,63 +52,32 @@
 }
 
 .headerContent {
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
 .pageTitle {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  margin-bottom: var(--spacing-lg);
-  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  color: #ffffff;
 }
 
 .titleHighlight {
-  color: var(--color-secondary);
-  position: relative;
-  display: inline-block;
-}
-
-.titleHighlight::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: -4px;
-  right: -4px;
-  height: 16px;
-  background: var(--color-secondary);
-  opacity: 0.3;
-  z-index: -1;
-  border-radius: 4px;
-  transform: skew(-10deg);
-  transition: all 0.3s ease;
-}
-
-.titleHighlight:hover::after {
-  opacity: 0.5;
-  height: 24px;
-  bottom: 0;
+  background: linear-gradient(115deg, #7bbfd4 15%, #6ab87a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .pageDescription {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.6;
-  margin-bottom: var(--spacing-xl);
-  opacity: 0.9;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.heroSubtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
-  opacity: 0.85;
-  max-width: 800px;
+  font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+  line-height: 1.72;
+  color: var(--color-dark-text-muted);
+  max-width: 680px;
   margin: 0 auto;
-  font-weight: 400;
 }
 
 .helpCenter {
@@ -129,148 +90,93 @@
 }
 
 .sectionTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
   color: var(--color-primary);
-  margin-bottom: var(--spacing-xxl);
+  margin-bottom: var(--spacing-xl);
 }
 
 .helpGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: var(--spacing-lg);
 }
 
 .helpCard {
-  background: white;
+  background: var(--color-surface);
   padding: var(--spacing-xl);
   border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
   text-align: center;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  position: relative;
-  overflow: hidden;
-}
-
-.helpCard::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--gradient-primary);
-  opacity: 0;
-  transition: opacity 0.3s ease;
 }
 
 .helpCard:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--shadow-lg);
-  border-color: transparent;
-}
-
-.helpCard:hover::before {
-  opacity: 1;
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(86, 145, 102, 0.42);
 }
 
 .helpIcon {
-  font-size: 3rem;
-  margin-bottom: var(--spacing-md);
-  background: var(--color-background);
-  width: 80px;
-  height: 80px;
+  margin: 0 auto var(--spacing-md);
+  background: #eff6f2;
+  border: 1px solid rgba(30, 69, 82, 0.14);
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
-  transition: transform 0.3s ease;
+  transition: transform var(--transition-fast);
 }
 
 .helpIconImg {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   display: block;
 }
 
 .helpCard:hover .helpIcon {
-  transform: scale(1.1) rotate(5deg);
-  background: var(--color-light-gray);
+  transform: scale(1.08);
 }
 
 .helpTitle {
-  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
   color: var(--color-primary);
   margin-bottom: var(--spacing-sm);
   font-weight: 700;
 }
 
 .helpText {
-  color: var(--color-accent);
-  line-height: 1.8;
+  color: var(--color-text-muted);
+  line-height: 1.72;
   margin-bottom: var(--spacing-md);
 }
 
 .helpLink {
+  display: inline-flex;
+  align-items: center;
   color: var(--color-secondary);
+  font-family: var(--font-heading);
   font-weight: 600;
-  transition: var(--transition-normal);
+  border-bottom: 1.5px solid rgba(86, 145, 102, 0.45);
+  padding-bottom: 2px;
 }
 
 .helpLink:hover {
   color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 @media (max-width: 768px) {
-  .searchBox {
-    flex-direction: column;
+  .heroSection {
+    padding: 7.5rem 0 4rem;
   }
 
   .helpGrid {
     grid-template-columns: 1fr;
   }
 }
-
-/* 
-   DARK MODE
-    */
-:global(html[data-theme="dark"]) .page {
-  background-color: #080c0e;
-}
-
-:global(html[data-theme="dark"]) .helpCenter {
-  background: #0a0d0f;
-}
-
-:global(html[data-theme="dark"]) .sectionTitle {
-  color: var(--color-text);
-}
-
-:global(html[data-theme="dark"]) .helpCard {
-  background: #111618;
-  border-color: rgba(255, 255, 255, 0.05);
-}
-
-:global(html[data-theme="dark"]) .helpCard:hover {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-}
-
-:global(html[data-theme="dark"]) .helpIcon {
-  background: #1d2528;
-}
-
-:global(html[data-theme="dark"]) .helpCard:hover .helpIcon {
-  background: #242d31;
-}
-
-:global(html[data-theme="dark"]) .helpTitle {
-  color: var(--color-text);
-}
-
-:global(html[data-theme="dark"]) .helpText {
-  color: var(--color-text-muted);
-}
-

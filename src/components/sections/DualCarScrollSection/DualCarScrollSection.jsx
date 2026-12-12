@@ -419,17 +419,17 @@ const DualCarScrollSection = () => {
         >
           <defs>
             <linearGradient id="trackEnergyGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#1e4552" stopOpacity="0.1" />
-              <stop offset="35%" stopColor="#569166" stopOpacity="0.75" />
+              <stop offset="0%" stopColor="#1e4552" stopOpacity="0.15" />
+              <stop offset="40%" stopColor="#38c6f4" stopOpacity="0.85" />
               <stop offset="85%" stopColor="#6ab87a" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#7bbfd4" stopOpacity="0.9" />
             </linearGradient>
 
             <linearGradient id="trackEnergyCyan" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#1e4552" stopOpacity="0.1" />
-              <stop offset="35%" stopColor="#7bbfd4" stopOpacity="0.75" />
-              <stop offset="85%" stopColor="#569166" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#68a878" stopOpacity="0.9" />
+              <stop offset="0%" stopColor="#1e4552" stopOpacity="0.15" />
+              <stop offset="40%" stopColor="#6ab87a" stopOpacity="0.85" />
+              <stop offset="85%" stopColor="#38c6f4" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#7bbfd4" stopOpacity="0.9" />
             </linearGradient>
           </defs>
 

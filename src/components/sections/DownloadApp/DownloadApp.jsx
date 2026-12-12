@@ -49,13 +49,16 @@ const DownloadApp = () => {
   ];
 
   // Auto slide every 6 seconds
+  const screenCount = appScreens.length;
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const interval = setInterval(() => {
-      setActiveScreen((prev) => (prev + 1) % appScreens.length);
+      setActiveScreen((prev) => (prev + 1) % screenCount);
     }, 6000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [screenCount]);
 
   const handleDotClick = (index) => {
     setActiveScreen(index);

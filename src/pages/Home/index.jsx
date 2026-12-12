@@ -4,6 +4,10 @@ import DualCarScrollSection from "../../components/sections/DualCarScrollSection
 import EditorialStory from "../../components/sections/EditorialStory/EditorialStory";
 import Features from "../../components/sections/Features/Features";
 import Products from "../../components/sections/Products/Products";
+import {
+  MonolineCircuitDivider,
+  DarkToLightTransition,
+} from "../../components/common/LineArtDecor/LineArtDecor";
 
 const Home = () => {
   const { i18n } = useTranslation();
@@ -12,8 +16,11 @@ const Home = () => {
     <>
       <Hero />
       <DualCarScrollSection key={`dual-car-${i18n.language}`} />
+      <MonolineCircuitDivider theme="dark" />
       <EditorialStory key={`editorial-story-${i18n.language}`} />
+      <DarkToLightTransition />
       <Features />
+      <MonolineCircuitDivider theme="light" />
       <Products />
     </>
   );

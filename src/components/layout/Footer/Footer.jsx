@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AsyncImage from "../../common/AsyncImage/AsyncImage";
+import { MonolineGridHorizon } from "../../common/LineArtDecor/LineArtDecor";
 import { ROUTES } from "../../../constants/routes";
 import styles from "./Footer.module.css";
 
@@ -61,10 +62,13 @@ const Footer = () => {
 
   return (
     <footer className={styles.footer}>
+      <div className={styles.horizonWrap}>
+        <MonolineGridHorizon />
+      </div>
+
       <div className={styles.container}>
-        {/* Top Section */}
         <div className={styles.content}>
-          {/* Brand Info (Left) */}
+          {/* Brand Info */}
           <div className={styles.brandSection}>
             <Link
               to={ROUTES.HOME}
@@ -81,7 +85,6 @@ const Footer = () => {
 
             <p className={styles.description}>{t("footer.description")}</p>
 
-            {/* Download Buttons */}
             <div className={styles.downloadButtons}>
               <Link
                 to={ROUTES.DOWNLOAD_APP}
@@ -110,9 +113,8 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Navigation Links Grid  */}
+          {/* Navigation Links Grid */}
           <div className={styles.linksGrid}>
-            {/* Company Column */}
             <div className={styles.linkColumn}>
               <h4 className={styles.columnTitle}>{t("footer.company")}</h4>
               <ul className={styles.linkList}>
@@ -126,7 +128,6 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Support / Contact Column */}
             <div className={styles.linkColumn}>
               <h4 className={styles.columnTitle}>{t("footer.contact")}</h4>
               <ul className={styles.linkList}>
@@ -155,7 +156,6 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Legal Column */}
             <div className={styles.linkColumn}>
               <h4 className={styles.columnTitle}>
                 {t("footer.legal", "Legal")}
@@ -173,7 +173,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Giant Watermark Typography */}
+        {/* Giant Outlined Futuristic Monoline Watermark */}
         <div className={styles.watermarkWrapper} aria-hidden="true">
           <svg
             viewBox="0 0 1200 185"
@@ -183,7 +183,7 @@ const Footer = () => {
           >
             <text
               x="50%"
-              y="195"
+              y="175"
               textAnchor="middle"
               className={styles.watermarkSvgText}
             >

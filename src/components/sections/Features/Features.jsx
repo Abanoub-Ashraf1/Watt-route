@@ -1,14 +1,16 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ROUTES } from "../../../constants/routes";
 import styles from "./Features.module.css";
 
-// Minimalist, premium SVG icons matching brand identity
+// Precision Futuristic Monoline SVG Icons (1.6px uniform stroke)
 const IconCharging = () => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={styles.cardIcon}
@@ -23,16 +25,16 @@ const IconPayment = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={styles.cardIcon}
     aria-hidden="true"
   >
-    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <rect x="2" y="5" width="20" height="14" rx="2.5" />
     <line x1="2" y1="10" x2="22" y2="10" />
-    <line x1="7" y1="15" x2="7.01" y2="15" strokeWidth="2.5" />
-    <line x1="11" y1="15" x2="13" y2="15" />
+    <line x1="6.5" y1="15" x2="9.5" y2="15" />
+    <circle cx="17" cy="15" r="1.25" />
   </svg>
 );
 
@@ -41,16 +43,15 @@ const IconRealTime = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={styles.cardIcon}
     aria-hidden="true"
   >
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
-    <path d="M17 2l3 3-3 3" />
-    <path d="M20 5h-4" />
+    <circle cx="12" cy="12" r="9.5" />
+    <polyline points="12 7 12 12 15.5 14" />
+    <path d="M18.5 3.5L21 6l-2.5 2.5" />
   </svg>
 );
 
@@ -59,7 +60,7 @@ const IconSupport = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={styles.cardIcon}
@@ -74,7 +75,7 @@ const IconReliable = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={styles.cardIcon}
@@ -90,35 +91,49 @@ const IconMobileApp = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={styles.cardIcon}
     aria-hidden="true"
   >
     <rect x="5" y="2" width="14" height="20" rx="3" />
-    <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2.5" />
+    <line x1="9.5" y1="6" x2="14.5" y2="6" />
+    <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2.4" />
   </svg>
 );
 
-const IconPackage = () => (
+const CheckIcon = () => (
   <svg
-    viewBox="0 0 24 24"
+    viewBox="0 0 16 16"
     fill="none"
     stroke="currentColor"
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className={styles.packageIcon}
+    className={styles.featureCheckIcon}
     aria-hidden="true"
   >
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-    <line x1="12" y1="22.08" x2="12" y2="12" />
+    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
   </svg>
 );
 
-// Map card IDs to icon components
+const ArrowIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={styles.ctaArrow}
+    aria-hidden="true"
+  >
+    <path d="M5 12h14" />
+    <path d="M13 6l6 6-6 6" />
+  </svg>
+);
+
 const iconMap = {
   "smart-charging": IconCharging,
   "unified-payment": IconPayment,
@@ -128,33 +143,33 @@ const iconMap = {
   "mobile-app": IconMobileApp,
 };
 
-// Animation variants
-const containerVariants = {
+// Staggered reveal animations
+const gridVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.05,
+      staggerChildren: 0.09,
+      delayChildren: 0.08,
     },
   },
 };
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
+const cardVariants = {
+  hidden: { opacity: 0, y: 22 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
-const visualVariants = {
-  hidden: { opacity: 0, y: 20 },
+const leftColumnVariants = {
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -162,102 +177,107 @@ const Features = () => {
   const { t } = useTranslation();
 
   const cards = t("features.cards", { returnObjects: true }) || [];
-  const whatsIncludedItems = t("features.whatsIncluded.items", { returnObjects: true }) || [];
 
   return (
-    <section className={styles.section} id="features" aria-label={t("features.title", "Technical Specifications")}>
+    <section
+      className={styles.section}
+      id="features"
+      aria-label={t("features.title", "Technical Specifications")}
+    >
+      <div className={styles.bgGrid} aria-hidden="true" />
+
       <div className={styles.container}>
-        <motion.div
-          className={styles.layoutGrid}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          {/*  LEFT COLUMN  */}
-          <motion.div className={styles.leftColumn} variants={visualVariants}>
-            {/*  EV Charging Station & Car Visual  */}
-            <div className={styles.visualContainer}>
-              <img
-                src="/images/ev-charging-car.webp"
-                alt={t("features.visualAlt", "Modern electric vehicle charging at an EV charging station")}
-                className={styles.visualImage}
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="896"
-              />
+        <div className={styles.layoutGrid}>
+          {/* LEFT COLUMN: Large Heading, Supporting Description & CTA */}
+          <motion.div
+            className={styles.leftColumn}
+            variants={leftColumnVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+          >
+            <span className={styles.eyebrow}>
+              <span className={styles.eyebrowDot} aria-hidden="true" />
+              {t("features.eyebrow", "System Architecture")}
+            </span>
+
+            <h2 className={styles.heading}>
+              {t("features.title", "Technical Specifications")}
+            </h2>
+
+            <p className={styles.description}>
+              {t(
+                "features.subtitle",
+                "Engineered to unify Egypt's EV charging infrastructure into one intelligent, reliable, and high-speed platform — built for every driver and every route."
+              )}
+            </p>
+
+            {/* Primary CTA */}
+            <div className={styles.ctaRow}>
+              <Link to={ROUTES.DOMEV} className={styles.ctaButton}>
+                <span>{t("features.cta", "Explore DOMEv Platform")}</span>
+                <ArrowIcon />
+              </Link>
             </div>
 
-            {/* "What's Included" Information Card */}
-            <div className={styles.includedCard}>
-              <div className={styles.includedHeader}>
-                <IconPackage />
-                <h3 className={styles.includedTitle}>
-                  {t("features.whatsIncluded.title", "What's Included")}
-                </h3>
-              </div>
-
-              <ul className={styles.includedList}>
-                {Array.isArray(whatsIncludedItems) &&
-                  whatsIncludedItems.map((item, index) => (
-                    <li key={index} className={styles.includedItem}>
-                      {item}
-                    </li>
-                  ))}
-              </ul>
+            {/* Subtle Monoline Technical Schematic Accent */}
+            <div className={styles.specLineMeta} aria-hidden="true">
+              <span className={styles.specNode} />
+              <span className={styles.specRule} />
+              <span className={styles.specTag}>OCPP 2.0.1 • CCS2 • 160KW DC</span>
             </div>
           </motion.div>
 
-          {/*  RIGHT COLUMN  */}
-          <div className={styles.rightColumn}>
-            {/* Prominent Section Heading */}
-            <motion.h2 className={styles.heading} variants={fadeUp}>
-              {t("features.title", "Technical Specifications")}
-            </motion.h2>
+          {/* RIGHT COLUMN: Staggered Grid of Feature Cards */}
+          <motion.div
+            className={styles.cardsGrid}
+            variants={gridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.12 }}
+          >
+            {Array.isArray(cards) &&
+              cards.map((card, index) => {
+                const IconComponent = iconMap[card.id] || IconCharging;
+                const featureItems = Array.isArray(card.features)
+                  ? card.features
+                  : [];
 
-            {/* Two-Column Specification Cards Grid */}
-            <motion.div className={styles.cardsGrid} variants={containerVariants}>
-              {Array.isArray(cards) &&
-                cards.map((card, index) => {
-                  const IconComponent = iconMap[card.id] || IconCharging;
-                  return (
-                    <motion.div
-                      key={card.id || index}
-                      className={styles.featureCard}
-                      variants={fadeUp}
-                    >
-                     
-                      <img
-                        src={card.bgImage}
-                        alt=""
-                        aria-hidden="true"
-                        className={styles.cardBgImage}
-                        loading={index < 2 ? "eager" : "lazy"}
-                        decoding="async"
-                        width="600"
-                        height="400"
-                      />
-
-                      {/* Semi-translucent */}
-                      <div className={styles.cardOverlay} />
-
-                      {/* Card Content */}
-                      <div className={styles.cardContent}>
-                        <div className={styles.cardHeaderRow}>
-                          <div className={styles.cardIconWrapper}>
-                            <IconComponent />
-                          </div>
-                          <h4 className={styles.cardTitle}>{card.title}</h4>
-                        </div>
-                        <p className={styles.cardDesc}>{card.desc}</p>
+                return (
+                  <motion.article
+                    key={card.id || index}
+                    className={styles.featureCard}
+                    variants={cardVariants}
+                  >
+                    <div className={styles.cardTopRow}>
+                      <div className={styles.cardIconWrapper}>
+                        <IconComponent />
                       </div>
-                    </motion.div>
-                  );
-                })}
-            </motion.div>
-          </div>
-        </motion.div>
+                      <span className={styles.cardIndex}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <h3 className={styles.cardTitle}>{card.title}</h3>
+                    <p className={styles.cardDesc}>{card.desc}</p>
+
+                    {featureItems.length > 0 && (
+                      <ul className={styles.cardFeatureList}>
+                        {featureItems.map((item, idx) => (
+                          <li key={idx} className={styles.cardFeatureItem}>
+                            <span className={styles.featureCheckWrap}>
+                              <CheckIcon />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </motion.article>
+                );
+              })}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

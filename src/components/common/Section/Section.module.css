@@ -8,14 +8,14 @@
 
 .dark {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-background);
 }
 
 .light {
-  background: white;
+  background: var(--color-surface);
 }
 
 .gradient {
-  background: var(--gradient-hero);
-  color: white;
+  background: var(--color-surface-2);
+  color: var(--color-text);
 }

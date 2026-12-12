@@ -1,20 +1,20 @@
+/* Footer — Dark Obsidian Futuristic Monoline Finish */
 .footer {
-  --footer-bg: #252726;
-  --footer-text: #ffffff;
-  --footer-muted: #9a9c9b;
-  --footer-border: rgba(255, 255, 255, 0.08);
-
-  background-color: var(--footer-bg);
-  color: var(--footer-text);
+  background: linear-gradient(180deg, #050c10 0%, #03070a 100%);
+  color: #eef6f8;
   position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--footer-border);
-  padding: 5rem 0 1rem;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  border-top: 1px solid rgba(56, 198, 244, 0.22);
+  padding: 0 0 1rem;
+}
+
+.horizonWrap {
+  width: 100%;
+  margin-bottom: 3rem;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
   position: relative;
@@ -32,7 +32,6 @@
   margin-bottom: 1.5rem;
 }
 
-/*  Brand Column  */
 .brandSection {
   max-width: 400px;
   flex-shrink: 0;
@@ -43,73 +42,70 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   text-decoration: none;
-  margin-bottom: 1.25rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  margin-bottom: 1.15rem;
   width: fit-content;
 }
 
-.logo:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
 .logoImage {
-  width: 32px;
-  height: 46px;
+  width: 30px;
+  height: 42px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(56, 198, 244, 0.28));
 }
 
 .logoText {
-  font-family: var(--font-heading), var(--font-primary), sans-serif;
-  font-size: 1.45rem;
+  font-family: var(--font-heading);
+  font-size: 1.42rem;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.02em;
 }
 
 .description {
-  font-size: 0.925rem;
-  line-height: 1.7;
-  color: var(--footer-muted);
+  font-size: 0.93rem;
+  line-height: 1.72;
+  color: var(--color-dark-text-muted);
   margin-bottom: 1.5rem;
 }
 
 .downloadButtons {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.8rem;
   flex-wrap: wrap;
   margin-bottom: 1.5rem;
 }
 
 .storeButton {
   display: inline-block;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  opacity: 0.85;
+  border-radius: 9px;
+  border: 1px solid rgba(123, 191, 212, 0.24);
+  overflow: hidden;
+  opacity: 0.9;
+  transition: transform var(--transition-fast), opacity var(--transition-fast), border-color var(--transition-fast);
 }
 
 .storeButton:hover {
   transform: translateY(-2px);
   opacity: 1;
+  border-color: var(--color-mono-cyan);
 }
 
 .storeButton img {
   height: 38px;
   width: auto;
-  border-radius: 8px;
+  display: block;
 }
 
 .copyright {
-  font-size: 0.825rem;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.82rem;
+  color: rgba(158, 183, 191, 0.58);
   margin: 0;
   line-height: 1.5;
 }
 
-/*  Navigation Columns Grid (Product, Social, Legal style)  */
 .linksGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(130px, 1fr));
@@ -125,34 +121,35 @@
 }
 
 .columnTitle {
-  font-family: var(--font-heading), var(--font-primary), sans-serif;
-  font-size: 0.975rem;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
   font-weight: 600;
   color: #ffffff;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.01em;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(56, 198, 244, 0.16);
 }
 
 .linkList {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.8rem;
   padding: 0;
   margin: 0;
 }
 
 .link {
-  color: var(--footer-muted);
-  font-size: 0.92rem;
+  color: var(--color-dark-text-muted);
+  font-size: 0.9rem;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color var(--transition-fast), transform var(--transition-fast);
   display: inline-block;
   line-height: 1.4;
 }
 
 .link:hover {
-  color: #ffffff;
+  color: var(--color-mono-cyan-soft);
   transform: translateX(3px);
 }
 
@@ -160,7 +157,7 @@
   transform: translateX(-3px);
 }
 
-/*  Giant Watermark Typography  */
+/* Giant Outlined Monoline Watermark */
 .watermarkWrapper {
   width: 100%;
   position: relative;
@@ -168,8 +165,8 @@
   pointer-events: none;
   user-select: none;
   overflow: hidden;
-  margin-top: 1.5rem;
-  margin-bottom: -0.75rem;
+  margin-top: 1.25rem;
+  margin-bottom: -0.5rem;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -178,27 +175,26 @@
 .watermarkSvg {
   width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 215px;
   display: block;
 }
 
 .watermarkSvgText {
-  font-family: var(--font-heading), var(--font-primary), sans-serif;
-  font-size: 200px;
-  font-weight: 900;
+  font-family: var(--font-heading);
+  font-size: 196px;
+  font-weight: 700;
   letter-spacing: -5px;
-  fill: rgba(255, 255, 255, 0.045);
+  fill: none;
+  stroke: rgba(56, 198, 244, 0.12);
+  stroke-width: 1.25px;
   text-transform: lowercase;
   user-select: none;
 }
 
-/* Responsive Media Queries*/
-
-/* Tablet */
 @media (max-width: 1024px) {
   .content {
     flex-direction: column;
-    gap: 3rem;
+    gap: 2.75rem;
   }
 
   .brandSection {
@@ -208,27 +204,18 @@
   .linksGrid {
     max-width: 100%;
     width: 100%;
-    gap: 2.5rem;
+    gap: 2.25rem;
     justify-content: flex-start;
-  }
-
-  .watermarkSvgText {
-    font-size: 190px;
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
-  .footer {
-    padding: 3.5rem 0 0.75rem;
+  .horizonWrap {
+    margin-bottom: 2rem;
   }
 
   .container {
     padding: 0 1.25rem;
-  }
-
-  .content {
-    gap: 2.5rem;
   }
 
   .linksGrid {
@@ -236,54 +223,26 @@
     gap: 1.5rem;
   }
 
-  .watermarkWrapper {
-    margin-top: 1rem;
-    margin-bottom: -0.5rem;
-  }
-
   .watermarkSvg {
-    max-height: 160px;
-  }
-
-  .watermarkSvgText {
-    font-size: 180px;
+    max-height: 145px;
   }
 }
 
-/* Small Mobile */
 @media (max-width: 520px) {
   .linksGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem 1.25rem;
   }
 
-  .downloadButtons {
-    gap: 0.5rem;
-  }
-
-  .storeButton img {
-    height: 34px;
-  }
-
   .watermarkSvg {
-    max-height: 120px;
-  }
-
-  .watermarkSvgText {
-    font-size: 170px;
+    max-height: 110px;
   }
 }
 
-/* RTL Direction Support */
 :global(html[dir="rtl"]) .linksGrid {
   justify-content: flex-start;
 }
 
 :global(html[dir="rtl"]) .watermarkWrapper {
   direction: ltr;
-}
-
-:global(html[data-theme="dark"]) .footer {
-  --footer-bg: #141716;
-  --footer-border: rgba(255, 255, 255, 0.06);
 }

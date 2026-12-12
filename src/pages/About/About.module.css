@@ -1,19 +1,19 @@
+/* About Page — Futuristic Monoline Dark Hero + Clean Light Architecture */
 .page {
-  padding-top: 80px;
+  padding-top: 0;
   background-color: var(--color-background);
   min-height: 100vh;
 }
 
-/* Hero Section */
+/* Dark Futuristic Monoline Hero (integrates transparently with top Navbar) */
 .heroSection {
   position: relative;
-  background: #1e4552;
-  color: white;
-  padding: calc(var(--spacing-xxl) * 1.5) 0 var(--spacing-xxl);
+  background: #040a0e;
+  color: #ffffff;
+  padding: 9.5rem 0 5.5rem;
   overflow: hidden;
   text-align: center;
-  border-bottom-left-radius: var(--radius-xl);
-  border-bottom-right-radius: var(--radius-xl);
+  border-bottom: 1px solid rgba(56, 198, 244, 0.24);
 }
 
 .heroBackground {
@@ -23,6 +23,7 @@
   pointer-events: none;
   z-index: 0;
 }
+
 .heroBgImage {
   position: absolute;
   inset: 0;
@@ -30,22 +31,21 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  will-change: transform;
+  opacity: 0.24;
+  filter: saturate(0.8);
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(14, 38, 48, 0.82) 0%,
-    rgba(22, 58, 72, 0.75) 50%,
-    rgba(30, 69, 82, 0.65) 100%
-  );
+  background:
+    linear-gradient(to right, rgba(56, 198, 244, 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(to bottom, rgba(56, 198, 244, 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(30, 69, 82, 0.45) 0%, rgba(3, 7, 10, 0.92) 78%);
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
   position: relative;
@@ -53,50 +53,33 @@
 }
 
 .headerContent {
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
 .pageTitle {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  margin-bottom: var(--spacing-lg);
-  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: #ffffff;
 }
 
 .titleHighlight {
-  color: var(--color-secondary);
-  position: relative;
-  display: inline-block;
+  background: linear-gradient(115deg, #7bbfd4 15%, #6ab87a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.titleHighlight::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: -4px;
-  right: -4px;
-  height: 16px;
-  background: var(--color-secondary);
-  opacity: 0.3;
-  z-index: -1;
-  border-radius: 4px;
-  transform: skew(-10deg);
-  transition: all 0.3s ease;
-}
-.titleHighlight:hover::after {
-  opacity: 0.5;
-  height: 20px;
-  bottom: 0;
-}
 .pageDescription {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.6;
+  font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+  line-height: 1.72;
+  color: var(--color-dark-text-muted);
   margin-bottom: var(--spacing-xl);
-  opacity: 0.9;
-  max-width: 700px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -107,9 +90,7 @@
   justify-content: center;
 }
 
-/* 
-   Mission Section
-    */
+/* Clean Light Mission Section */
 .missionSection {
   padding: var(--spacing-xxl) 0;
   background: var(--color-background);
@@ -117,17 +98,17 @@
 
 .sectionHeader {
   text-align: center;
-  max-width: 800px;
-  margin: 0 auto var(--spacing-xxl);
+  max-width: 780px;
+  margin: 0 auto var(--spacing-xl);
 }
 
 .sectionTitle {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 3.8vw, 2.95rem);
   color: var(--color-primary);
   margin-bottom: var(--spacing-md);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .highlight {
@@ -135,91 +116,75 @@
 }
 
 .sectionText {
-  font-size: 1.125rem;
-  line-height: 1.8;
-  color: var(--color-accent);
+  font-size: 1.06rem;
+  line-height: 1.78;
+  color: var(--color-text-muted);
 }
 
 .featuresGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--spacing-lg);
   margin-top: var(--spacing-xl);
 }
 
 .featureCard {
-  background: white;
+  background: var(--color-surface);
   padding: var(--spacing-xl);
   border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-normal);
-  border: 1px solid rgba(0, 0, 0, 0.03);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
 .featureCard:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(86, 145, 102, 0.2);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(86, 145, 102, 0.42);
 }
 
 .featureIconWrapper {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: rgba(30, 69, 82, 0.05);
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #eff6f2;
+  border: 1px solid rgba(30, 69, 82, 0.14);
   color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: var(--spacing-md);
-  transition: transform 0.3s ease;
+  transition: all var(--transition-fast);
 }
 
 .featureCard:hover .featureIconWrapper {
-  transform: scale(1.1);
   background: var(--color-primary);
-  color: white;
+  color: #ffffff;
 }
 
 .featureTitle {
-  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: var(--spacing-sm);
 }
 
 .featureText {
-  color: #666;
-  line-height: 1.6;
+  color: var(--color-text-muted);
+  line-height: 1.7;
   flex-grow: 1;
 }
 
-/* 
-   Values Section (SDGs)
-    */
+/* Values Section (SDGs) */
 .valuesSection {
   padding: var(--spacing-xxl) 0;
-  background: white;
-  position: relative;
-}
-
-.valuesSection::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-light-gray),
-    transparent
-  );
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .valuesGrid {
@@ -231,88 +196,39 @@
 .valueCard {
   background: var(--color-background);
   padding: var(--spacing-xl) var(--spacing-lg);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   text-align: center;
-  transition: all var(--transition-normal);
-  position: relative;
-  overflow: hidden;
-  border: 1px solid transparent;
-  isolation: isolate;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  border: 1px solid var(--color-border);
   min-height: 270px;
 }
 
-.valueCard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--goal-overlay, transparent);
-  opacity: 0.84;
-  z-index: 1;
-  transition: opacity 420ms ease;
-}
-
-.valueCard > * {
-  position: relative;
-  z-index: 2;
-}
-
 .valueCard:hover {
-  background: white;
-  box-shadow: var(--shadow-xl);
-  border-color: var(--color-light-gray);
+  background: #ffffff;
   transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(86, 145, 102, 0.42);
 }
 
-.valueCard:hover::before {
-  opacity: 0.58;
-}
-
-.goalVision {
-  --goal-overlay:
-    radial-gradient(
-      ellipse at 50% 18%,
-      rgba(46, 125, 50, 0.18),
-      transparent 46%
-    ),
-    linear-gradient(135deg, rgba(46, 125, 50, 0.16), rgba(30, 69, 82, 0.2));
-}
-
-.goalSdg7 {
-  --goal-overlay:
-    radial-gradient(
-      ellipse at 50% 18%,
-      rgba(249, 168, 37, 0.16),
-      transparent 46%
-    ),
-    linear-gradient(135deg, rgba(249, 168, 37, 0.14), rgba(30, 69, 82, 0.2));
-}
-
+.goalVision,
+.goalSdg7,
 .goalSdg13 {
-  --goal-overlay:
-    radial-gradient(
-      ellipse at 50% 18%,
-      rgba(21, 101, 192, 0.16),
-      transparent 46%
-    ),
-    linear-gradient(135deg, rgba(21, 101, 192, 0.14), rgba(30, 69, 82, 0.2));
+  position: relative;
 }
 
 .valueImageWrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(80px, 11vw, 112px);
-  height: clamp(80px, 11vw, 112px);
+  width: clamp(82px, 11vw, 104px);
+  height: clamp(82px, 11vw, 104px);
   margin: 0 auto var(--spacing-md);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(0, 0, 0, 0.07);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  transition:
-    transform 420ms ease,
-    box-shadow 420ms ease,
-    background 420ms ease;
   overflow: hidden;
+  transition: transform var(--transition-fast);
 }
 
 .valueImage {
@@ -320,101 +236,52 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: var(--radius-md);
 }
 
 .valueCard:hover .valueImageWrap {
-  transform: scale(1.08);
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: var(--shadow-lg);
-}
-
-.valueIcon {
-  width: 80px;
-  height: 80px;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto var(--spacing-md);
-  font-size: 2rem;
-  transition: transform 0.3s ease;
-}
-
-.valueIconImg {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  display: block;
-}
-
-.valueCard:hover .valueIcon {
-  transform: rotate(5deg) scale(1.05);
-}
-
-/* Specific Icon colors */
-.iconGreen {
-  background: #e8f5e9;
-  color: #2e7d32;
-}
-
-.iconYellow {
-  background: #fffde7;
-  color: #f9a825;
-}
-
-.iconBlue {
-  background: #e3f2fd;
-  color: #1565c0;
+  transform: scale(1.06);
 }
 
 .valueTitle {
-  font-size: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.24rem;
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: var(--spacing-sm);
 }
 
 .valueText {
-  color: #555;
-  line-height: 1.6;
-  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  font-size: 0.94rem;
 }
 
-/* 
-   CTA Section
-    */
+/* Dark Futuristic Monoline CTA Section */
 .ctaSection {
-  padding: var(--spacing-xxl) 0 calc(var(--spacing-xxl) * 1.5);
+  padding: var(--spacing-xxl) 0 calc(var(--spacing-xxl) * 1.35);
   background: var(--color-background);
 }
 
 .ctaContent {
   position: relative;
-  background: #14323c url("/images/Cta/domev-charging-station.webp") center center / cover no-repeat;
+  background: #061016;
   border-radius: var(--radius-xl);
-  padding: calc(var(--spacing-xl) * 1.5) var(--spacing-xl);
+  padding: calc(var(--spacing-xl) * 1.45) var(--spacing-xl);
   text-align: center;
-  color: white;
+  color: #ffffff;
   overflow: hidden;
-  box-shadow: 0 16px 48px rgba(30, 69, 82, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  isolation: isolate;
+  border: 1px solid rgba(56, 198, 244, 0.28);
+  box-shadow: 0 22px 54px rgba(14, 38, 48, 0.22);
 }
 
 .ctaContent::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(18, 45, 54, 0.84) 0%,
-    rgba(26, 62, 74, 0.76) 45%,
-    rgba(38, 80, 62, 0.82) 100%
-  );
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(1.5px);
-  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(56, 198, 244, 0.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(to bottom, rgba(56, 198, 244, 0.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(ellipse 70% 70% at 50% 0%, rgba(86, 145, 102, 0.24) 0%, transparent 72%);
   pointer-events: none;
 }
 
@@ -425,30 +292,23 @@
 
 .ctaTitle {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
   margin-bottom: var(--spacing-md);
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  letter-spacing: -0.02em;
 }
 
 .ctaText {
-  font-size: 1.2rem;
-  opacity: 0.95;
+  font-size: 1.1rem;
   max-width: 620px;
   margin: 0 auto var(--spacing-lg);
-  line-height: 1.7;
-  color: #f1f7f4;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  line-height: 1.72;
+  color: var(--color-dark-text-muted);
 }
 
-/* 
-   Responsive Adjustments
-    */
 @media (max-width: 768px) {
-  .page {
-    padding-top: 70px;
+  .heroSection {
+    padding: 7.5rem 0 4rem;
   }
 
   .container {
@@ -460,143 +320,14 @@
     width: 100%;
   }
 
-  .headerButtons > a,
-  .headerButtons > button {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
   .featuresGrid,
   .valuesGrid {
     grid-template-columns: 1fr;
     gap: var(--spacing-md);
   }
 
-  .featureCard,
-  .valueCard {
-    padding: var(--spacing-lg);
-  }
-
   .ctaContent {
-    padding: 2.5rem 1.25rem;
+    padding: 2.5rem 1.35rem;
     border-radius: var(--radius-lg);
   }
-}
-
-@media (max-width: 480px) {
-  .heroSection {
-    padding: var(--spacing-xl) 0;
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  }
-
-  .sectionTitle {
-    font-size: 1.75rem;
-  }
-
-  .pageTitle {
-    font-size: 2.25rem;
-  }
-}
-
-/* 
-   DARK MODE
-    */
-:global(html[data-theme="dark"]) .page {
-  background-color: #080c0e;
-}
-
-:global(html[data-theme="dark"]) .missionSection {
-  background: #0a0d0f;
-}
-
-:global(html[data-theme="dark"]) .sectionTitle {
-  color: var(--color-text);
-}
-
-:global(html[data-theme="dark"]) .sectionText {
-  color: var(--color-text-muted);
-}
-
-:global(html[data-theme="dark"]) .featureCard {
-  background: #111618;
-  border-color: rgba(255, 255, 255, 0.05);
-}
-
-:global(html[data-theme="dark"]) .featureCard:hover {
-  border-color: rgba(106, 184, 122, 0.2);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-}
-
-:global(html[data-theme="dark"]) .featureIconWrapper {
-  background: rgba(123, 191, 212, 0.08);
-  color: var(--color-primary);
-}
-
-:global(html[data-theme="dark"]) .featureCard:hover .featureIconWrapper {
-  background: var(--color-primary);
-  color: #080c0e;
-}
-
-:global(html[data-theme="dark"]) .featureTitle {
-  color: var(--color-text);
-}
-
-:global(html[data-theme="dark"]) .featureText {
-  color: var(--color-text-muted);
-}
-
-:global(html[data-theme="dark"]) .valuesSection {
-  background: #0a0d0f;
-}
-
-:global(html[data-theme="dark"]) .valueCard {
-  background: #111618;
-}
-
-:global(html[data-theme="dark"]) .valueCard:hover {
-  background: #171d20;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-}
-
-:global(html[data-theme="dark"]) .valueTitle {
-  color: var(--color-text);
-}
-
-:global(html[data-theme="dark"]) .valueText {
-  color: var(--color-text-muted);
-}
-
-:global(html[data-theme="dark"]) .iconGreen {
-  background: rgba(46, 125, 50, 0.15);
-  color: #6ab87a;
-}
-
-:global(html[data-theme="dark"]) .iconYellow {
-  background: rgba(249, 168, 37, 0.12);
-  color: #f9a825;
-}
-
-:global(html[data-theme="dark"]) .iconBlue {
-  background: rgba(21, 101, 192, 0.12);
-  color: #5ba3d4;
-}
-
-:global(html[data-theme="dark"]) .ctaSection {
-  background: #080c0e;
-}
-
-:global(html[data-theme="dark"]) .ctaContent {
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-:global(html[data-theme="dark"]) .ctaContent::before {
-  background: linear-gradient(
-    135deg,
-    rgba(8, 18, 22, 0.88) 0%,
-    rgba(12, 28, 35, 0.82) 45%,
-    rgba(18, 42, 32, 0.86) 100%
-  );
 }

@@ -8,45 +8,37 @@ const DownloadAppPage = () => {
 
   return (
     <div className={styles.page}>
-      {/* Background Image & Overlay */}
+      {/* Background Futuristic Monoline Illustration & Scrim */}
       <div className={styles.bgWrapper}>
         <img
-          src="/images/coming-soon bg.webp"
+          src="/images/Futuristic%20Monoline%20Illustration.jpeg"
           alt=""
           aria-hidden="true"
           className={styles.bgImage}
           fetchPriority="high"
           decoding="sync"
           loading="eager"
-          width="1920"
-          height="1080"
+          width="2720"
+          height="1530"
         />
         <div className={styles.bgOverlay} />
-      </div>
-
-      {/* Animated background particles */}
-      <div className={styles.particles}>
-        {Array.from({ length: 20 }).map((_, i) => (
-          <span key={i} className={styles.particle} />
-        ))}
       </div>
 
       {/* Content */}
       <div className={styles.contentContainer}>
         <motion.div
           className={styles.content}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
         >
-          {/* DOMEv Logo */}
+          {/* DOMEv White Logo on Dark Glass Card */}
           <motion.div
             className={styles.logoWrapper}
-            initial={{ opacity: 0, y: -40, scale: 0.8 }}
+            initial={{ opacity: 0, y: -24, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className={styles.logoGlow} />
             <img
               src="/images/domev-logo remove.png"
               alt="DOMEv Logo"
@@ -57,9 +49,9 @@ const DownloadAppPage = () => {
           {/* Coming Soon heading */}
           <motion.h1
             className={styles.comingSoonTitle}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.7 }}
+            transition={{ delay: 0.22, duration: 0.6 }}
           >
             {t("downloadAppPage.comingSoonTitle", "Coming Soon")}
           </motion.h1>
@@ -67,13 +59,13 @@ const DownloadAppPage = () => {
           {/* Subtitle */}
           <motion.p
             className={styles.comingSoonText}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.7 }}
+            transition={{ delay: 0.34, duration: 0.6 }}
           >
             {t(
               "downloadAppPage.comingSoonText",
-              "We're putting the finishing touches on something amazing. The DOMEv app is launching soon — stay tuned.",
+              "We're putting the finishing touches on something amazing. The DOMEv app is launching soon — stay tuned."
             )}
           </motion.p>
 
@@ -83,29 +75,27 @@ const DownloadAppPage = () => {
             rel="noopener noreferrer"
             className={styles.registerInterestCta}
             id="domev-register-interest-btn"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.74, duration: 0.6 }}
+            transition={{ delay: 0.46, duration: 0.55 }}
           >
             <span className={styles.ctaButtonInner}>
               {t("products.ctaButton", "Register Your Interest")}
             </span>
           </motion.a>
 
-          {/* Divider */}
           <motion.div
             className={styles.divider}
             initial={{ opacity: 0, scaleX: 0 }}
             animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ delay: 0.75, duration: 0.6 }}
+            transition={{ delay: 0.54, duration: 0.5 }}
           />
 
-          {/* Store badges — disabled, greyed out */}
           <motion.div
             className={styles.storeButtons}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.6 }}
+            transition={{ delay: 0.64, duration: 0.55 }}
           >
             <div className={styles.storeButtonWrapper}>
               <img
@@ -129,12 +119,11 @@ const DownloadAppPage = () => {
             </div>
           </motion.div>
 
-          {/* Back to Home Button */}
           <motion.div
             className={styles.homeAction}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.05, duration: 0.6 }}
+            transition={{ delay: 0.74, duration: 0.55 }}
           >
             <Link
               to="/"

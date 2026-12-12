@@ -7,12 +7,12 @@ import styles from "./Hero.module.css";
 
 const DownloadIcon = () => (
   <svg
-    width="15"
-    height="15"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.2"
+    strokeWidth="1.9"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -23,10 +23,27 @@ const DownloadIcon = () => (
   </svg>
 );
 
+const ArrowRightIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={styles.arrowIcon}
+    aria-hidden="true"
+  >
+    <path d="M5 12h14" />
+    <path d="M13 6l6 6-6 6" />
+  </svg>
+);
+
 const Hero = () => {
   const { t } = useTranslation();
 
-  // Animation refs
   const sectionRef = useRef(null);
   const badgeRef = useRef(null);
   const title1Ref = useRef(null);
@@ -34,7 +51,6 @@ const Hero = () => {
   const subheadlineRef = useRef(null);
   const ctaRowRef = useRef(null);
   const trustFooterRef = useRef(null);
-  const vehicleStageRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -49,7 +65,7 @@ const Hero = () => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      const leftElements = [
+      const elements = [
         badgeRef.current,
         title1Ref.current,
         title2Ref.current,
@@ -58,25 +74,12 @@ const Hero = () => {
         trustFooterRef.current,
       ].filter(Boolean);
 
-      tl.from(
-        leftElements,
-        { opacity: 0, y: 28, duration: 0.65, stagger: 0.08 }
-      );
-
-      // EV vehicle glides in from right
-      if (vehicleStageRef.current) {
-        tl.from(
-          vehicleStageRef.current,
-          {
-            opacity: 0,
-            x: 50,
-            scale: 0.95,
-            duration: 0.9,
-            ease: "power2.out",
-          },
-          "-=0.6"
-        );
-      }
+      tl.from(elements, {
+        opacity: 0,
+        y: 26,
+        duration: 0.7,
+        stagger: 0.08,
+      });
     }, section);
 
     return () => {
@@ -90,19 +93,23 @@ const Hero = () => {
       className={styles.heroSection}
       aria-label="Hero Section"
     >
-      <div className={styles.ambientGlow} aria-hidden="true" />
-      <div className={styles.subtleGrid} aria-hidden="true" />
+      {/* Full-bleed Futuristic Monoline Illustration Background */}
+      <div className={styles.heroBgArt} aria-hidden="true" />
+      {/* Atmospheric readability scrim preserving the monoline illustration */}
+      <div className={styles.heroScrim} aria-hidden="true" />
+      {/* Subtle geometric corner HUD framing lines */}
+      <div className={styles.heroHudLines} aria-hidden="true" />
 
-      {/* Hero Body: Two-Column Composition */}
+      {/* Hero Body */}
       <div className={styles.heroBody}>
-        {/* Left Column: Editorial Content */}
         <div className={styles.heroLeft}>
-          {/* Eyebrow Status Badge */}
+          {/* Monoline Eyebrow Status Badge */}
           <div ref={badgeRef} className={styles.statusBadge}>
+            <span className={styles.pulseDot} aria-hidden="true" />
             <span>{t("products.badge")}</span>
           </div>
 
-          {/* Large Bold Headline */}
+          {/* Bold Futuristic Monoline Headline */}
           <h1 className={styles.headline}>
             <span ref={title1Ref} className={styles.headlineLine1}>
               {t("hero.redesignHeadline1")}
@@ -119,13 +126,11 @@ const Hero = () => {
 
           {/* Action Buttons Row */}
           <div ref={ctaRowRef} className={styles.ctaRow}>
-            {/* Primary: Explore DOMEv */}
             <Link to={ROUTES.DOMEV} className={styles.primaryCta}>
               <span>{t("hero.exploreDomev")}</span>
-              
+              <ArrowRightIcon />
             </Link>
 
-            {/* Secondary: Download App */}
             <Link to={ROUTES.DOWNLOAD_APP} className={styles.secondaryCta}>
               <DownloadIcon />
               <span>{t("navbar.downloadApp")}</span>
@@ -142,8 +147,8 @@ const Hero = () => {
                 <img
                   src="/images/Global Goals/Egypt Vision 2030.png"
                   alt="Egypt Vision 2030"
-                  width="48"
-                  height="48"
+                  width="32"
+                  height="32"
                   loading="lazy"
                   decoding="async"
                 />
@@ -153,8 +158,8 @@ const Hero = () => {
                 <img
                   src="/images/Global Goals/Goal-07.png"
                   alt="UN SDG 7"
-                  width="48"
-                  height="48"
+                  width="32"
+                  height="32"
                   loading="lazy"
                   decoding="async"
                 />
@@ -164,32 +169,14 @@ const Hero = () => {
                 <img
                   src="/images/Global Goals/SDG 13.png"
                   alt="UN SDG 13"
-                  width="48"
-                  height="48"
+                  width="32"
+                  height="32"
                   loading="lazy"
                   decoding="async"
                 />
                 <span>UN SDG 13</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Right Column: EV Vehicle Visual */}
-        <div className={styles.heroRight}>
-          <div className={styles.vehicleBackdropGlow} aria-hidden="true" />
-          <div ref={vehicleStageRef} className={styles.vehicleStage}>
-            <div className={styles.vehicleGroundShadow} aria-hidden="true" />
-            <img
-              src="/images/hero-ev-vehicle.webp"
-              alt="Watt Route Luxury Electric Sports Sedan"
-              className={styles.evImage}
-              width="820"
-              height="460"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
           </div>
         </div>
       </div>

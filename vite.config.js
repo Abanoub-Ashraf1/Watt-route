@@ -9,6 +9,16 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
-    sourcemap: true,
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          motion: ["framer-motion"],
+          gsap: ["gsap"],
+          i18n: ["i18next", "react-i18next"],
+        },
+      },
+    },
   },
 });

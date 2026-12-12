@@ -154,7 +154,6 @@ const EditorialStory = () => {
             const resolvedDesc = t(story.descKey, story.defaultDesc || t(story.fallbackDescKey));
             const tag1 = t(story.tag1Key, "");
             const tag2 = t(story.tag2Key, "");
-            const badge = t(story.badgeKey, "");
 
             return (
               <div key={story.id} className={styles.storyBlock}>

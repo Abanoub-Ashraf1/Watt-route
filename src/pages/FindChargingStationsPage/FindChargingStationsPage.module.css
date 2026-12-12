@@ -1,17 +1,14 @@
+/* Find Charging Stations Page — Futuristic Monoline Dark Showcase */
 .page {
   min-height: 100vh;
   padding-top: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    135deg,
-    #1e4552 0%,
-    #1e4552 35%,
-    #2a5e6e 60%,
-    #366262 85%,
-    #366262 100%
-  );
+  background:
+    linear-gradient(to right, rgba(56, 198, 244, 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(to bottom, rgba(56, 198, 244, 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(30, 69, 82, 0.45) 0%, #03070a 78%);
 }
 
 .container {
@@ -24,21 +21,24 @@
 .content {
   text-align: center;
   padding: var(--spacing-xxl);
-  /* background: white; */
+  background: rgba(6, 16, 22, 0.8);
+  backdrop-filter: blur(20px);
   border-radius: var(--radius-xl);
-  box-shadow: inset 1px 2px 12px 16px rgb(0 0 0 / 17%);
+  border: 1px solid rgba(56, 198, 244, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  color: white;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+  color: #ffffff;
   margin-bottom: var(--spacing-lg);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .description {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  color: #ebecec;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  color: var(--color-dark-text-muted);
   line-height: 1.8;
   max-width: 600px;
   margin: 0 auto var(--spacing-xl);

@@ -1,3 +1,4 @@
+/* Download App Page — Futuristic Monoline Dark Experience */
 .page {
   position: relative;
   min-height: 100vh;
@@ -5,15 +6,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-family: var(--font-primary, "Inter", sans-serif);
+  background-color: #020508;
+  font-family: var(--font-primary);
 }
 
 .bgWrapper {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 0;
 }
 
@@ -21,49 +20,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center bottom;
 }
 
 .bgOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(15, 34, 41, 0.94) 0%,
-    rgba(15, 34, 41, 0.94) 35%,
-    rgba(21, 47, 55, 0.94) 60%,
-    rgba(27, 49, 49, 0.94) 85%,
-    rgba(27, 49, 49, 0.94) 100%
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 70% at 50% 45%,
+    rgba(3, 8, 12, 0.78) 0%,
+    rgba(2, 6, 9, 0.86) 65%,
+    rgba(2, 5, 8, 0.94) 100%
   );
 }
 
-@keyframes orbFloat {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(30px, 40px) scale(1.08);
-  }
-}
-
-/*  Particles */
-.particles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(86, 145, 102, 0.5);
-  animation: particleDrift linear infinite;
-}
-
-/* Content Container */
 .contentContainer {
   position: relative;
   z-index: 10;
@@ -72,7 +42,7 @@
   justify-content: center;
   width: 100%;
   min-height: 100vh;
-  padding: 100px var(--spacing-lg, 2rem) var(--spacing-lg, 2rem);
+  padding: 108px var(--spacing-lg) var(--spacing-xl);
 }
 
 .content {
@@ -80,144 +50,78 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 680px;
+  max-width: 620px;
   width: 100%;
-  gap: 2rem;
+  gap: 1.5rem;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
+  background: rgba(6, 16, 22, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(56, 198, 244, 0.28);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(56, 198, 244, 0.14);
 }
 
-/* Logo  */
 .logoWrapper {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.logoGlow {
-  position: absolute;
-  inset: -30px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(86, 145, 102, 0.35) 0%,
-    transparent 70%
-  );
-  animation: logoPulse 3s ease-in-out infinite;
-  pointer-events: none;
-}
-
 .logo {
-  width: clamp(240px, 40vw, 400px);
+  width: clamp(190px, 34vw, 300px);
   height: auto;
-  position: relative;
-  z-index: 1;
-  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5));
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(56, 198, 244, 0.25));
 }
 
-@keyframes logoPulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.12);
-    opacity: 1;
-  }
-}
-
-/* ---- App Badge ---- */
-.appBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 18px;
-  border-radius: 100px;
-  border: 1px solid rgba(86, 145, 102, 0.5);
-  background: rgba(86, 145, 102, 0.12);
-  backdrop-filter: blur(10px);
-  color: #82c98f;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.appBadgeDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #82c98f;
-  animation: dotBlink 1.8s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-@keyframes dotBlink {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.7);
-  }
-}
-
-/*   Coming Soon Title*/
 .comingSoonTitle {
-  font-family: var(--font-heading, "Poppins", sans-serif);
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5.5vw, 4.1rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  margin: -18px;
-  background: linear-gradient(2deg, #0bd482 2% 2%, #ffffff 68%);
+  line-height: 1.08;
+  background: linear-gradient(115deg, #ffffff 15%, #7bbfd4 65%, #6ab87a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: none;
-}
-
-/*  Subtitle  */
-.comingSoonText {
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  line-height: 1.8;
-  color: white;
-  opacity: 0.95;
-  max-width: 500px;
   margin: 0;
 }
 
-/*  Register interest CTA  */
+.comingSoonText {
+  font-size: clamp(0.96rem, 1.8vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--color-dark-text-muted);
+  max-width: 480px;
+  margin: 0;
+}
+
 .registerInterestCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 1.05rem 2.4rem;
-  background: linear-gradient(135deg, #569166 0%, #68a878 100%);
+  padding: 0.98rem 2.25rem;
+  background: linear-gradient(135deg, #569166 0%, #6ab87a 100%);
   color: #ffffff;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 1rem;
-  font-family: var(--font-primary);
+  font-size: 0.98rem;
+  font-family: var(--font-heading);
   text-decoration: none;
-  border: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  border: 1px solid rgba(106, 184, 122, 0.45);
+  transition: all var(--transition-fast);
   width: fit-content;
-  min-width: min(220px, 92vw);
-  box-shadow: 0 4px 22px rgba(86, 145, 102, 0.42);
+  min-width: min(230px, 85vw);
+  box-shadow: 0 8px 26px rgba(86, 145, 102, 0.42);
 }
 
 .registerInterestCta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(86, 145, 102, 0.6);
-  filter: brightness(1.08);
-}
-
-.registerInterestCta:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 16px rgba(86, 145, 102, 0.4);
+  box-shadow: 0 12px 34px rgba(86, 145, 102, 0.56);
+  filter: brightness(1.06);
 }
 
 .ctaButtonInner {
@@ -227,21 +131,13 @@
   color: inherit;
 }
 
-/* Divider */
 .divider {
   width: 100%;
-  max-width: 320px;
+  max-width: 300px;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(86, 145, 102, 0.6),
-    transparent
-  );
-  transform-origin: center;
+  background: linear-gradient(90deg, transparent, rgba(56, 198, 244, 0.45), transparent);
 }
 
-/*  Store Buttons */
 .storeButtons {
   display: flex;
   gap: 1.25rem;
@@ -253,90 +149,63 @@
 .storeButtonWrapper {
   position: relative;
   display: inline-block;
-  opacity: 0.45;
+  opacity: 0.65;
   cursor: not-allowed;
   user-select: none;
 }
 
 .storeImage {
   display: block;
-  height: 48px;
+  height: 46px;
   width: auto;
-  filter: grayscale(30%);
-  border-radius: 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(123, 191, 212, 0.25);
 }
 
 .storeComingTag {
   position: absolute;
   top: -9px;
   right: -9px;
-  background: linear-gradient(135deg, #569166, #82c98f);
-  color: #fff;
-  font-size: 0.55rem;
+  background: linear-gradient(135deg, #569166, #6ab87a);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 100px;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(86, 145, 102, 0.5);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
-/*  Home Button  */
 .homeAction {
-  margin-top: 1.5rem;
-  z-index: 10;
+  margin-top: 0.25rem;
 }
 
 .homeButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.95rem 1.85rem;
-  background: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
+  padding: 0.82rem 1.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef6f8;
   font-weight: 600;
-  font-size: 0.95rem;
-  font-family: var(--font-primary);
+  font-size: 0.92rem;
+  font-family: var(--font-heading);
   border-radius: 999px;
-  border: 1px solid rgba(149, 170, 166, 0.28);
+  border: 1px solid rgba(123, 191, 212, 0.28);
   text-decoration: none;
-  letter-spacing: 0;
-  text-transform: none;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: all var(--transition-fast);
 }
 
 .homeButton:hover {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: rgba(149, 170, 166, 0.5);
+  background: rgba(56, 198, 244, 0.14);
+  border-color: var(--color-mono-cyan);
   transform: translateY(-2px);
 }
 
-/* 
-Responsive
-    */
 @media (max-width: 768px) {
   .contentContainer {
-    padding: 90px 1.5rem 2rem;
-  }
-
-  .content {
-    gap: 1.25rem;
-  }
-
-  .registerInterestCta {
-    width: fit-content;
-    min-width: 210px;
-    padding: 0.7rem 1rem;
-    font-size: 0.82rem;
-  }
-
-  .ctaButtonInner {
-    justify-content: center;
-  }
-
-  .storeButtons {
-    gap: 1rem;
+    padding: 96px 1.25rem 2rem;
   }
 
   .storeImage {
@@ -345,32 +214,11 @@ Responsive
 }
 
 @media (max-width: 480px) {
-  .contentContainer {
-    padding: 80px 1.25rem 2rem;
-  }
-
-  .content {
-    gap: 1rem;
-  }
-
   .comingSoonTitle {
-    font-size: 2.6rem;
-  }
-
-  .comingSoonText {
-    font-size: 0.92rem;
-  }
-
-  .registerInterestCta {
-    width: fit-content;
-    max-width: 230px;
-    font-size: 0.76rem;
-    padding: 0.7rem 0.9rem;
-    min-width: auto;
+    font-size: 2.3rem;
   }
 
   .storeButtons {
     flex-direction: column;
-    align-items: center;
   }
 }

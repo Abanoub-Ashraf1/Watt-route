@@ -4,9 +4,7 @@
     "about": "About",
     "domev": "DOMEv",
     "support": "Support",
-    "downloadApp": "Download App",
-    "lightMode": "Light Mode",
-    "darkMode": "Dark Mode"
+    "downloadApp": "Download App"
   },
   "footer": {
     "description": "The all-in-one platform for EV owners in Egypt. Seamless charging, smart routing, and a greener future.",
@@ -84,7 +82,10 @@
     "cta": "Explore DOMEv App"
   },
   "features": {
+    "eyebrow": "System Architecture",
     "title": "Technical Specifications",
+    "subtitle": "Engineered to unify Egypt's EV charging infrastructure into one intelligent, reliable, and high-speed platform — built for every driver and every route.",
+    "cta": "Explore DOMEv Platform",
     "visualAlt": "Modern electric vehicle charging at an EV charging station",
     "whatsIncluded": {
       "title": "Your Charging Experience",
@@ -99,37 +100,67 @@
       {
         "id": "smart-charging",
         "title": "Smart Charging Sessions",
-        "desc": "Plug in and go with smart AC/DC charging.",
+        "desc": "Plug in and power up seamlessly across compatible AC and ultra-fast DC stations.",
+        "features": [
+          "Up to 160 kW DC fast charging",
+          "AC Type 2 & CCS2 connector support",
+          "Automated session start & stop"
+        ],
         "bgImage": "/images/cards/card-1.webp"
       },
       {
         "id": "unified-payment",
         "title": "Unified Payment",
-        "desc": "Seamless and secure payment through mobile application.",
+        "desc": "One secure digital wallet covering every partner station across the network.",
+        "features": [
+          "Single-tap in-app checkout",
+          "Transparent per-kWh billing",
+          "Instant digital session receipts"
+        ],
         "bgImage": "/images/cards/card-2.webp"
       },
       {
         "id": "real-time-status",
         "title": "Real-Time Status",
-        "desc": "Plan your route with confidence and see charger availability and station details instantly.",
+        "desc": "Navigate with confidence using live stall telemetry and station diagnostics.",
+        "features": [
+          "Live connector availability feed",
+          "Power output & pricing preview",
+          "Smart queue & status alerts"
+        ],
         "bgImage": "/images/cards/card-3.webp"
       },
       {
         "id": "support-24",
-        "title": "24/7 Support",
-        "desc": "Get 24/7 assistance for charging technical support whenever you need it.",
+        "title": "24/7 Technical Support",
+        "desc": "Round-the-clock roadside and remote charging assistance whenever you need it.",
+        "features": [
+          "Live WhatsApp & phone desk",
+          "Remote charger diagnostics",
+          "Dedicated EV driver specialists"
+        ],
         "bgImage": "/images/cards/card-4.webp"
       },
       {
         "id": "reliable",
-        "title": "Reliable",
-        "desc": "99.9% uptime backed by secure infrastructure for hassle-free charging.",
+        "title": "99.9% Grid Reliability",
+        "desc": "Backed by proactive network monitoring and verified CPO infrastructure.",
+        "features": [
+          "Continuous station health checks",
+          "Encrypted OCPP communication",
+          "Verified nationwide corridor hubs"
+        ],
         "bgImage": "/images/cards/card-5.webp"
       },
       {
         "id": "mobile-app",
-        "title": "Mobile App",
-        "desc": "Seamlessly manage your charging experience through the mobile application.",
+        "title": "Unified Mobile App",
+        "desc": "Control every aspect of your electric journey from one intuitive interface.",
+        "features": [
+          "Range-aware EV route planning",
+          "Live kWh & charge curve tracking",
+          "Complete trip & energy analytics"
+        ],
         "bgImage": "/images/cards/card-6.webp"
       }
     ]
@@ -258,7 +289,15 @@
   },
   "common": {
     "comingSoon": "Coming Soon",
-    "backToSupport": "Back to Support"
+    "backToSupport": "Back to Support",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "errorMessage": "An unexpected error occurred while loading this page.",
+    "reload": "Reload page",
+    "skipToContent": "Skip to main content",
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to Home"
   },
   "aboutPage": {
     "pageTitle": "Driving Egypt Toward a",
@@ -314,7 +353,15 @@
     "communityForum": "Community Forum",
     "communityForumDesc": "Our community hub is coming soon. Share tips, ask questions, and connect with other EV drivers.",
     "communityForumPlaceholder": "We're building a safe and helpful community forum. You will be able to post, reply, and follow topics when it's ready.",
-    "backToSupport": "Back to Support"
+    "backToSupport": "Back to Support",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "errorMessage": "An unexpected error occurred while loading this page.",
+    "reload": "Reload page",
+    "skipToContent": "Skip to main content",
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to Home"
   },
   "downloadAppPage": {
     "comingSoonTitle": "Coming Soon",

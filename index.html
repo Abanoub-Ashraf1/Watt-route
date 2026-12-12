@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!--  Favicon -->
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/webp" href="/images/logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,25 +14,40 @@
       name="keywords"
       content="EV charging, electric vehicle, charging stations, watt route, egypt, smart charging"
     />
-    <meta name="theme-color" content="#1e4552" />
+    <meta name="theme-color" content="#03070a" />
+
+    <!-- Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      />
+    </noscript>
 
     <link
       rel="preload"
-      href="/images/hero-bg.jpg"
+      href="/images/Futuristic%20Monoline%20Illustration.jpeg"
       as="image"
       type="image/jpeg"
       fetchpriority="high"
     />
-    <link
-      rel="preload"
-      href="/images/hero-ev-vehicle.webp"
-      as="image"
-      type="image/webp"
-      fetchpriority="high"
-    />
 
     <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://wattrouteapp.com/" />
+    <meta property="og:site_name" content="Watt Route" />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://wattrouteapp.com/images/Futuristic%20Monoline%20Illustration.jpeg"
+    />
     <meta property="og:url" content="https://wattrouteapp.com/" />
     <meta
       property="og:title"
@@ -44,32 +59,30 @@
     />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://wattroute.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://wattrouteapp.com/" />
     <meta
-      property="twitter:title"
+      name="twitter:title"
       content="Watt Route - Smart EV Charging Solutions"
     />
     <meta
-      property="twitter:description"
+      name="twitter:description"
       content="Experience seamless electric vehicle charging with Egypt's most reliable network."
     />
-    <!--  Twitter Image placeholder -->
-    <meta property="twitter:image" content="/images/og-image.jpg" />
+    <meta
+      name="twitter:image"
+      content="https://wattrouteapp.com/images/Futuristic%20Monoline%20Illustration.jpeg"
+    />
 
     <title>Watt Route - Smart EV Charging Solutions</title>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("watt-route-theme");
-          var prefersDark = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-          ).matches;
-          if (stored === "dark" || (!stored && prefersDark)) {
-            document.documentElement.setAttribute("data-theme", "dark");
-          }
-        } catch (e) {}
-      })();
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Watt Route",
+        "url": "https://wattrouteapp.com/",
+        "logo": "https://wattrouteapp.com/images/logo.webp"
+      }
     </script>
   </head>
   <body>

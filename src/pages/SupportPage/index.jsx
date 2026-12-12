@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import Support from "../../components/sections/Support/Support";
-import Button from "../../components/common/Button/Button";
 import { fadeInUp } from "../../utils/animations";
 import { ROUTES } from "../../constants/routes";
 import styles from "./SupportPage.module.css";
